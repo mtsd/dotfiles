@@ -20,8 +20,3 @@ export PAGER=lv
 export LESSCHARSET=utf-8
 
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
-
-# 端末固有の設定。リポジトリには入れない
-if [ -f "$HOME/.zshenv.local" ]; then
-  source "$HOME/.zshenv.local"
-fi
