@@ -19,7 +19,6 @@ DOTFILES=(
   "gitignore"
   "inputrc"
   "lvrc"
-  "rvmrc"
   "screenrc"
   "sqliterc"
   "zshenv"

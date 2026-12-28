@@ -1,9 +1,6 @@
 [user]
 	name = mtsd
 	email = kosukematsuda@gmail.com
-[github]
-	user = matsuda
-	token = 
 [color]
 	diff = auto
 	status = auto
@@ -59,10 +56,6 @@
 [include]
 	path = ~/.gitconfig.local
 [includeIf "gitdir:~/Dev/github/**"]
-	path = ~/.gitconfig-main
-[includeIf "gitdir:~/Dev/github-sub/**"]
-	path = ~/.gitconfig-sub
-[includeIf "gitdir:~/Dev/bitbucket/**"]
 	path = ~/.gitconfig-main
 #[interactive]
 #	diffFilter = delta --color-only --theme OneHalfDark

@@ -2,11 +2,6 @@
 alias ls='ls -G'
 alias ll='ls -lavG'
 alias less=lv
-alias safari="open -a Safari"
-alias prev="open -a Preview"
-# alias firefox="open -a Firefox"
-# alias exl="open -a 'Microsoft Excel'"
-# alias emacs="/Applications/Emacs.app/Contents/MacOS/Emacs -nw"
 
 
 # gitコマンド保管
