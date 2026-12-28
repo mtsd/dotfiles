@@ -138,7 +138,6 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 
 | ファイル | 配置先 |
 |---|---|
-| `dot.tmux.conf` | `~/.tmux.conf` |
 | `zsh/functions/_npm` | `~/.zsh/functions/_npm` |
 
 `dot.emacs`、`dot.gemrc`、`dot.irbrc` は、内容が古く現在の環境では正しく動作しないため、修正するまで対象外とする。

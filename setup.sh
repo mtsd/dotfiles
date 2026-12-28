@@ -18,6 +18,7 @@ DOTFILES=(
   "lv"
   "screenrc"
   "sqliterc"
+  "tmux.conf"
 )
 
 # リンク先 → リンク元
