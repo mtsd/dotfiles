@@ -5,26 +5,20 @@ alias less=lv
 alias tmuxx='tmux new-session -A'
 
 
-# gitコマンド保管
-#
-# via) https://gist.github.com/d-kuro/352498c993c51831b25963be62074afa
-#
-# for zsh-completions
-# zshの補完
-fpath=($(brew --prefix)/share/zsh/site-functions $fpath)
 # Homebrewのコマンド補完を有効にする
+fpath=($(brew --prefix)/share/zsh/site-functions $fpath)
+# 自作した補完関数等は~/.zsh/functionsに置く
 fpath=(~/.zsh/functions/ $fpath)
-# 自作した補完関数等は~/.zsh/functions/Completionに置く
-fpath=(~/.zsh/functions/Completion(N-/) ${fpath})
 
 # 補完機能有効にする
 autoload -U compinit
 compinit -u
 
-# 補完候補に色つける
+# 色の名前を変数で使えるようにする
 autoload -U colors
 colors
-zstyle ':completion:*' list-colors "${LS_COLORS}"
+# 補完候補に既定の色をつける
+zstyle ':completion:*' list-colors ''
 
 # 単語の入力途中でもTab補完を有効化
 setopt complete_in_word
@@ -39,14 +33,9 @@ setopt list_packed
  
 # コマンドの打ち間違いを指摘してくれる
 setopt correct
-# SPROMPT="correct: $RED%R$DEFAULT -> $GREEN%r$DEFAULT ? [Yes/No/Abort/Edit] => "
 
-#
-# https://qiita.com/funyatomo/items/372f02dcd4d708d218b1
-# https://sue445.hatenablog.com/entry/2012/08/30/005627
-#
+# プロンプトに git の状態を表示する
 source $(brew --prefix)/etc/bash_completion.d/git-prompt.sh
-#source $(brew --prefix)/etc/bash_completion.d/git-completion.bash
 
 GIT_PS1_SHOWDIRTYSTATE=true
 GIT_PS1_SHOWUPSTREAM=auto
@@ -55,19 +44,18 @@ GIT_PS1_SHOWSTASHSTATE=true
 
 # プロンプトの表示設定(好きなようにカスタマイズ可)
 setopt PROMPT_SUBST ; PS1='%F{green}%n@%m%f: %F{cyan}%~%f %F{red}$(__git_ps1 "(%s)")%f\$ '
-#PROMPT='[%n@%m:%~]$(__git_ps1 " (%s)")%# '
 
 # page up/downキーでのヒストリー補完
 bindkey "^[[5~" history-beginning-search-backward
 bindkey "^[[6~" history-beginning-search-forward
 
-# ヒストリの共有
+# ヒストリの保存先と件数
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
 SAVEHIST=10000
-# プロセスを横断してヒストリを共有
+# 実行するたびにヒストリへ書き込む
 setopt inc_append_history
-# ヒストリの共有の有効化
+# プロセスを横断してヒストリを共有
 setopt share_history
 # 直前と同じコマンドをヒストリに追加しない
 setopt hist_ignore_dups
