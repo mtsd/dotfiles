@@ -48,7 +48,8 @@ git のエディタは emacs です。emacs がない Mac では、`~/.gitconfig
 
 - 最初に `install_packages.sh` を呼び出し、Homebrew の git、lv、curl のうち、入っていないものを入れる。失敗した場合は、リンクなどを作らずに終了する。
 - `dot.*` のうち対象のファイルを、`~/.zshrc` のような名前でホームにリンクする（一覧は `install.sh` の `DOTFILES`）。
-- 同じ名前のファイルや別の場所へのリンクがあれば、`~/dotfiles_backup_日時/` に退避する。
+- Claude Code のスキル `claude/skills/chief-of-staff/` を、`~/.claude/skills/chief-of-staff` にリンクする。他のスキルには触らない。
+- 同じ名前のファイルやフォルダ、別の場所へのリンクがあれば、`~/dotfiles_backup_日時/` に退避する。
 - `~/.zshenv.local`、`~/.gitconfig.local`、`~/.zsh/` がなければ作る。あれば触らない。
 
 何度実行しても、すでに済んでいるものは変わりません。`install_packages.sh` は単独でも実行できます。
