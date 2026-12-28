@@ -16,10 +16,12 @@ export PATH="/opt/homebrew/bin:$PATH"
 #export PATH=/usr/local/bin:$PATH
 
 # LV
-if test -x /usr/local/bin/lv; then
-  PAGER=/usr/local/bin/lv; export PAGER
-  LV="-E'$EDITOR +%d'"; export LV
-else
-  PAGER=/usr/bin/less; export PAGER
-fi
+export PAGER=lv
 export LESSCHARSET=utf-8
+
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+# 端末固有の設定。リポジトリには入れない
+if [ -f "$HOME/.zshenv.local" ]; then
+  source "$HOME/.zshenv.local"
+fi
