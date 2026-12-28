@@ -1,7 +1,6 @@
 # chief-of-staff
 
-Claude Code を Chief of Staff として動作させ、
-herdr 上のワーカーエージェントに作業を任せるスキルである。
+Claude Code を Chief of Staff として動作させ、herdr 上のワーカーエージェントに作業を任せるスキルである。
 動作の決まりは [SKILL.md](SKILL.md) に記載している。
 
 ## 必要なもの
@@ -22,8 +21,7 @@ herdr 上のワーカーエージェントに作業を任せるスキルであ�
 3. Claude 連携をインストールする: `herdr integration install claude`
 4. `herdr integration status` で `claude: current` と表示されることを確認する
 5. [dotfiles](https://github.com/mtsd/dotfiles) をクローンし、`install.sh` を実行する。
-   このフォルダーが `~/.claude/skills/chief-of-staff` に、
-   worktree の決まりなどを記載した `claude/CLAUDE.md` が `~/.claude/CLAUDE.md` にリンクされる
+   このフォルダーが `~/.claude/skills/chief-of-staff` に、worktree の決まりなどを記載した `claude/CLAUDE.md` が `~/.claude/CLAUDE.md` にリンクされる
 
 ## 使い方
 
@@ -31,8 +29,7 @@ herdr 上のワーカーエージェントに作業を任せるスキルであ�
 2. `/chief-of-staff` を実行する
 3. 任せる作業を伝える
 
-セッションを閉じた場合も、新しいセッションで `/chief-of-staff` を実行すると、
-タスク一覧をもとに管理を再開する。
+セッションを閉じた場合も、新しいセッションで `/chief-of-staff` を実行すると、タスク一覧をもとに管理を再開する。
 
 ## タスク一覧
 

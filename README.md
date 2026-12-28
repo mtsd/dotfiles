@@ -49,18 +49,13 @@ git のエディタは emacs である。emacs がない Mac では、`~/.gitcon
 
 ## install.sh の処理内容
 
-- 最初に `install_packages.sh` を呼び出し、
-  Homebrew の git、lv、curl のうち、未導入のものをインストールする。
+- 最初に `install_packages.sh` を呼び出し、Homebrew の git、lv、curl のうち、未導入のものをインストールする。
   失敗した場合は、リンクなどを作成せずに終了する。
-- `dot.*` のうち対象のファイルを、
-  `~/.zshrc` のような名前でホームにリンクする（一覧は `install.sh` の `DOTFILES`）。
-- Claude Code の全プロジェクト共通の指示 `claude/CLAUDE.md` を、
-  `~/.claude/CLAUDE.md` にリンクする。
-- Claude Code のスキル `claude/skills/chief-of-staff/` を、
-  `~/.claude/skills/chief-of-staff` にリンクする。
+- `dot.*` のうち対象のファイルを、`~/.zshrc` のような名前でホームにリンクする（一覧は `install.sh` の `DOTFILES`）。
+- Claude Code の全プロジェクト共通の指示 `claude/CLAUDE.md` を、`~/.claude/CLAUDE.md` にリンクする。
+- Claude Code のスキル `claude/skills/chief-of-staff/` を、`~/.claude/skills/chief-of-staff` にリンクする。
   他のスキルは変更しない。
-- 同じ名前のファイルやフォルダ、別の場所へのリンクがある場合は、
-  `~/dotfiles_backup_日時/` に退避する。
+- 同じ名前のファイルやフォルダ、別の場所へのリンクがある場合は、`~/dotfiles_backup_日時/` に退避する。
 - `~/.zshenv.local`、`~/.gitconfig.local`、`~/.zsh/` がない場合は作成する。
   すでにある場合は変更しない。
 
@@ -72,14 +67,11 @@ git のエディタは emacs である。emacs がない Mac では、`~/.gitcon
 - **含めないもの:** 認証情報、会社に関する情報、その Mac だけで使用するツールやパスの設定。
 
 このリポジトリは公開されている。
-`~/.zshrc` や `~/.gitconfig` はリポジトリへのリンクであり、
-ツールによる自動追記や `git config --global` の変更もここの差分になる。
-コミット前に `git diff` を確認し、
-固有の内容は[端末固有の設定](#端末固有の設定)に示す場所へ移す。
+`~/.zshrc` や `~/.gitconfig` はリポジトリへのリンクであり、ツールによる自動追記や `git config --global` の変更もここの差分になる。
+コミット前に `git diff` を確認し、固有の内容は[端末固有の設定](#端末固有の設定)に示す場所へ移す。
 
 `~/.claude/CLAUDE.md` もリポジトリへのリンクである。
-全プロジェクト共通の指示を記載するファイルであり、
-内容は公開されるため、会社や端末に固有の指示は含めない。
+全プロジェクト共通の指示を記載するファイルであり、内容は公開されるため、会社や端末に固有の指示は含めない。
 
 ## 端末固有の設定
 
@@ -100,5 +92,4 @@ git のエディタは emacs である。emacs がない Mac では、`~/.gitcon
 | `dot.tmux.conf` | `~/.tmux.conf` |
 | `zsh/functions/_npm` | `~/.zsh/functions/_npm` |
 
-`dot.emacs`、`dot.gemrc`、`dot.irbrc` は、
-内容が古く現在の環境では正しく動作しないため、修正するまで対象外とする。
+`dot.emacs`、`dot.gemrc`、`dot.irbrc` は、内容が古く現在の環境では正しく動作しないため、修正するまで対象外とする。
