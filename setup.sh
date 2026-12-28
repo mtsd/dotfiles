@@ -10,8 +10,6 @@ BACKUP_DIR="$HOME/dotfiles_backup_$(date +%Y%m%d_%H%M%S)"
 
 echo "🔧 Installing dotfiles from: $DOTFILES_DIR"
 
-"$DOTFILES_DIR/install_packages.sh"
-
 # 対象となる dotfile の一覧
 DOTFILES=(
   "gitconfig"
@@ -25,10 +23,51 @@ DOTFILES=(
   "zshrc"
 )
 
+# リンク先 → リンク元
+typeset -A LINKS
+for file in $DOTFILES; do
+  LINKS[$HOME/.$file]="$DOTFILES_DIR/dot.$file"
+done
+LINKS[$HOME/.claude/CLAUDE.md]="$DOTFILES_DIR/claude/CLAUDE.md"
+# 他のスキルに触らないよう、スキルのフォルダ単位でリンクする
+for skill in "$DOTFILES_DIR"/claude/skills/*(N/); do
+  LINKS[$HOME/.claude/skills/${skill:t}]="$skill"
+done
+
+confirm_replacement() {
+  local dest reply=""
+  local -a existing
+
+  for dest in ${(ok)LINKS}; do
+    if [[ -e "$dest" && ! -L "$dest" && ! "$dest" -ef "${LINKS[$dest]}" ]]; then
+      existing+=("$dest")
+    fi
+  done
+  if (( ${#existing} == 0 )); then
+    return
+  fi
+
+  echo "⚠️  次のファイルやフォルダは、リンクに置き換わります。"
+  printf '   %s\n' "${existing[@]}"
+  echo "   元の内容は $BACKUP_DIR に退避され、書かれている固有設定は効かなくなります。"
+  echo "   必要な固有設定は、先に README の「端末固有の設定」に示す場所へ移してください。"
+
+  if [[ ! -t 0 ]]; then
+    echo "❌ 対話できないため、中止しました。既存の設定は変更していません。" >&2
+    exit 1
+  fi
+  printf '続けますか？ [y/N] '
+  read -r reply || true
+  if [[ "$reply" != [yY] && "$reply" != [yY][eE][sS] ]]; then
+    echo "中止しました。既存の設定は変更していません。"
+    exit 1
+  fi
+}
+
 link() {
   local src="$1" dest="$2"
 
-  if [[ -L "$dest" && "$dest" -ef "$src" ]]; then
+  if [[ "$dest" -ef "$src" ]]; then
     return
   fi
 
@@ -42,15 +81,13 @@ link() {
   ln -s "$src" "$dest"
 }
 
-for file in $DOTFILES; do
-  link "$DOTFILES_DIR/dot.$file" "$HOME/.$file"
-done
+confirm_replacement
 
-# 他のスキルに触らないよう、スキルのフォルダ単位でリンクする
+"$DOTFILES_DIR/install_packages.sh"
+
 mkdir -p "$HOME/.claude/skills"
-link "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
-for skill in "$DOTFILES_DIR"/claude/skills/*(N/); do
-  link "$skill" "$HOME/.claude/skills/${skill:t}"
+for dest in ${(ok)LINKS}; do
+  link "${LINKS[$dest]}" "$dest"
 done
 
 # 端末固有の設定の置き場所。リポジトリには入れない
