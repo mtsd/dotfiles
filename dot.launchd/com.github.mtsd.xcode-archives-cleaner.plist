@@ -8,7 +8,8 @@
     <key>ProgramArguments</key>
     <array>
         <string>/bin/bash</string>
-        <string>~/.launchd/com.github.mtsd.xcode-archives-cleaner.sh</string>
+        <string>-c</string>
+        <string>exec /bin/bash "$HOME/.launchd/com.github.mtsd.xcode-archives-cleaner.sh"</string>
     </array>
 
     <key>StartCalendarInterval</key>

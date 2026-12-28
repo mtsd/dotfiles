@@ -59,8 +59,6 @@
 	path = ~/.gitconfig-main
 [includeIf "gitdir:~/.local/share/dotfiles/"]
 	path = ~/.gitconfig-main
-#[interactive]
-#	diffFilter = delta --color-only --theme OneHalfDark
 [init]
 	defaultBranch = main
 [filter "lfs"]
