@@ -57,6 +57,8 @@
 	path = ~/.gitconfig.local
 [includeIf "gitdir:~/Dev/github/**"]
 	path = ~/.gitconfig-main
+[includeIf "gitdir:~/.local/share/dotfiles/"]
+	path = ~/.gitconfig-main
 #[interactive]
 #	diffFilter = delta --color-only --theme OneHalfDark
 [init]

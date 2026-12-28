@@ -49,12 +49,12 @@ update_clone() {
   [ "$branch" = master ] || stop "${dir} が master ではありません（現在のブランチ: ${branch}）。"
 
   changes="$(git -C "$dir" status --porcelain --untracked-files=normal)" || stop "${dir} の状態を確認できませんでした。"
-  [ -z "$changes" ] || stop "${dir} に未コミットの変更があります。端末固有の設定か開発用のクローンへ移してから再実行してください。
+  [ -z "$changes" ] || stop "${dir} に未コミットの変更があります。コミットして push するか、端末固有の設定へ移してから再実行してください。
 ${changes}"
 
   git -C "$dir" fetch --quiet origin master || stop "更新を取得できませんでした。"
   ahead="$(git -C "$dir" rev-list --count FETCH_HEAD..HEAD)" || stop "${dir} の状態を確認できませんでした。"
-  [ "$ahead" = 0 ] || stop "${dir} に、GitHub の master にないコミットが ${ahead} 件あります。"
+  [ "$ahead" = 0 ] || stop "${dir} に、GitHub の master にないコミットが ${ahead} 件あります。push してから再実行してください。"
 
   git -C "$dir" merge --quiet --ff-only FETCH_HEAD || stop "${dir} を更新できませんでした。"
 }
