@@ -88,6 +88,7 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 
 - 既存の内容が効かなくなる置き換えがある場合は、一覧を表示して続けるかどうかを確認する。
   対象は、リンクを作成する場所にあるファイルやフォルダと、共通の設定を読み込むファイルのうち、このリポジトリ以外へのリンクである。
+  リンクを作成する場所にあるファイルの内容がリポジトリと完全に同じ場合は、確認の対象に含めない。
   既定は中止であり、中止した場合は既存の設定を変更しない。
 - `install_packages.sh` を呼び出し、Homebrew の git、lv、curl のうち、未導入のものをインストールする。
   失敗した場合は、設定を変更せずに終了する。
@@ -97,6 +98,9 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 - その他の `dot.*` のうち対象のファイルを、`~/.inputrc` のような名前でホームにリンクする（一覧は `setup.sh` の `DOTFILES`）。
 - Claude Code のスキル（`claude/skills/` 配下の各フォルダ）を、`~/.claude/skills/` にリンクする。
   リポジトリにない他のスキルは変更しない。
+- Ghostty の設定（`config.ghostty`）を `~/.config/ghostty/config.ghostty` に、herdr の設定（`herdr/config.toml`）を `~/.config/herdr/config.toml` にリンクする。
+  フォルダがない場合は作成し、フォルダ内の他のファイルは変更しない。
+  herdr の画面で変更した設定は、リポジトリの差分になる。
 - 変更または置き換えの前に、元のファイル、フォルダ、リンクを `~/dotfiles_backup_日時/` に残す。
 - `~/.gitconfig.local`、`~/.zsh/` がない場合は作成する。
   すでにある場合は変更しない。
@@ -134,8 +138,6 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 
 | ファイル | 配置先 |
 |---|---|
-| `config.ghostty` | `~/.config/ghostty/config.ghostty` |
-| `herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `dot.tmux.conf` | `~/.tmux.conf` |
 | `zsh/functions/_npm` | `~/.zsh/functions/_npm` |
 

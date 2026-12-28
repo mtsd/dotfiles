@@ -29,6 +29,9 @@ done
 for skill in "$DOTFILES_DIR"/claude/skills/*(N/); do
   LINKS[$HOME/.claude/skills/${skill:t}]="$skill"
 done
+# herdr のフォルダにはログなども保存されるため、ファイル単位でリンクする
+LINKS[$HOME/.config/ghostty/config.ghostty]="$DOTFILES_DIR/config.ghostty"
+LINKS[$HOME/.config/herdr/config.toml]="$DOTFILES_DIR/herdr/config.toml"
 
 # ツールが書き込むファイルは、リンクせずに共通の設定を読み込む。読み込み元 → 共通の設定
 typeset -A INCLUDES=(
@@ -52,7 +55,8 @@ confirm_replacement() {
 
   for dest in ${(ok)LINKS}; do
     if [[ -e "$dest" && ! -L "$dest" && ! "$dest" -ef "${LINKS[$dest]}" ]]; then
-      existing+=("$dest")
+      # 内容が同じファイルは、失われる設定がないため確認しない
+      [[ -f "$dest" ]] && cmp -s "$dest" "${LINKS[$dest]}" || existing+=("$dest")
     fi
   done
   for dest in ${(ok)INCLUDES}; do
@@ -166,7 +170,7 @@ confirm_replacement
 
 "$DOTFILES_DIR/install_packages.sh"
 
-mkdir -p "$HOME/.claude/skills"
+mkdir -p "$HOME/.claude/skills" "$HOME/.config/ghostty" "$HOME/.config/herdr"
 for dest in ${(ok)LINKS}; do
   link "${LINKS[$dest]}" "$dest"
 done
