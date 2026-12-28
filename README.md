@@ -128,7 +128,7 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 | `~/.zshrc` | 通常の zsh 設定 |
 | `~/.zsh/*.zsh` | 通常の zsh 設定をファイルに分ける場合の置き場所。`~/.zshrc` の固有設定より前に、まとめて読み込まれる |
 | `~/.zshenv` | 補完の初期化より前に必要な設定（`fpath` など）、スクリプトでも使用する環境変数 |
-| `~/.gitconfig` | 名前とメールアドレスを除く git 設定（認証、`git lfs install` による git-lfs の設定など） |
+| `~/.gitconfig` | 名前とメールアドレスを除く git 設定（認証など） |
 | `~/.gitconfig.local` | git の名前とメールアドレス。ディレクトリ別の個人用の設定が、これより優先される |
 | `~/.emacs.d/custom.el` | その Mac だけで使用する emacs の設定。emacs の画面で変更した設定も、ここに保存される |
 | `~/.claude/CLAUDE.md` | その Mac だけで使用する Claude Code への指示 |
