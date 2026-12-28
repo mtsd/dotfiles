@@ -30,6 +30,9 @@ done
 for skill in "$DOTFILES_DIR"/claude/skills/*(N/); do
   LINKS[$HOME/.claude/skills/${skill:t}]="$skill"
 done
+for file in "$DOTFILES_DIR"/zsh/functions/*(N.); do
+  LINKS[$HOME/.zsh/functions/${file:t}]="$file"
+done
 # herdr のフォルダにはログなども保存されるため、ファイル単位でリンクする
 LINKS[$HOME/.config/ghostty/config.ghostty]="$DOTFILES_DIR/config.ghostty"
 LINKS[$HOME/.config/herdr/config.toml]="$DOTFILES_DIR/herdr/config.toml"
@@ -171,7 +174,13 @@ confirm_replacement
 
 "$DOTFILES_DIR/install_packages.sh"
 
-mkdir -p "$HOME/.claude/skills" "$HOME/.config/ghostty" "$HOME/.config/herdr"
+# 端末固有の設定も置くため、本人だけが読めるようにする
+if [[ ! -e "$HOME/.zsh" && ! -L "$HOME/.zsh" ]]; then
+  echo "🆕 $HOME/.zsh を作成します。"
+  (umask 077 && mkdir "$HOME/.zsh")
+fi
+
+mkdir -p "$HOME/.claude/skills" "$HOME/.config/ghostty" "$HOME/.config/herdr" "$HOME/.zsh/functions"
 for dest in ${(ok)LINKS}; do
   link "${LINKS[$dest]}" "$dest"
 done
@@ -183,11 +192,6 @@ done
 if [[ ! -e "$HOME/.gitconfig.local" && ! -L "$HOME/.gitconfig.local" ]]; then
   echo "🆕 $HOME/.gitconfig.local を作成します。"
   (umask 077 && : > "$HOME/.gitconfig.local")
-fi
-
-if [[ ! -e "$HOME/.zsh" && ! -L "$HOME/.zsh" ]]; then
-  echo "🆕 $HOME/.zsh を作成します。"
-  (umask 077 && mkdir "$HOME/.zsh")
 fi
 
 echo "✅ 設定が完了しました！"

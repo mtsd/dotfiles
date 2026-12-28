@@ -98,6 +98,8 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 - その他の `dot.*` のうち対象のファイルを、`~/.inputrc` のような名前でホームにリンクする（一覧は `setup.sh` の `DOTFILES`）。
 - Claude Code のスキル（`claude/skills/` 配下の各フォルダ）を、`~/.claude/skills/` にリンクする。
   リポジトリにない他のスキルは変更しない。
+- zsh の補完関数（`zsh/functions/` 配下の各ファイル）を、`~/.zsh/functions/` にリンクする。
+  フォルダがない場合は作成し、リポジトリにない他のファイルは変更しない。
 - Ghostty の設定（`config.ghostty`）を `~/.config/ghostty/config.ghostty` に、herdr の設定（`herdr/config.toml`）を `~/.config/herdr/config.toml` にリンクする。
   フォルダがない場合は作成し、フォルダ内の他のファイルは変更しない。
   herdr の画面で変更した設定は、リポジトリの差分になる。
@@ -133,11 +135,5 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 先頭に共通の設定を読み込む記述があるファイルでは、その記述を残し、下に記載する。
 
 ## setup.sh の対象外の設定
-
-使用する場合は、手動でリンクまたはコピーする。
-
-| ファイル | 配置先 |
-|---|---|
-| `zsh/functions/_npm` | `~/.zsh/functions/_npm` |
 
 `dot.emacs`、`dot.gemrc`、`dot.irbrc` は、内容が古く現在の環境では正しく動作しないため、修正するまで対象外とする。
