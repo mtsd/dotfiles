@@ -57,6 +57,7 @@ herdr agent read <名前> --source recent-unwrapped --lines 200
 - `--wait` 付きの送信と `herdr agent wait <名前>` は、Bash のバックグラウンド実行にして終了通知を待つ。繰り返し確認しない。
 - ワーカーの作業中は追加の指示を送らず、応答が止まってから送る。
 - リポジトリを変更するタスクは、`herdr worktree create --path <場所>` で worktree とワークスペースを作って行う。場所や例外、削除の決まりは `~/.claude/CLAUDE.md` に従う。
+- `herdr worktree create` で元のリポジトリのワークスペースも開いた場合は、ワーカーを閉じるときに、空であることを確かめて一緒に閉じる。
 - 起動直後に `blocked` になったら、フォルダーの信頼確認などの可能性がある。画面を読んでユーザーに確認する。
 
 ## 状態の扱い
