@@ -25,13 +25,11 @@ DOTFILES=(
   "zshrc"
 )
 
-# 各ファイルに対してシンボリックリンクを作成
-for file in $DOTFILES; do
-  src="$DOTFILES_DIR/dot.$file"
-  dest="$HOME/.$file"
+link() {
+  local src="$1" dest="$2"
 
   if [[ -L "$dest" && "$dest" -ef "$src" ]]; then
-    continue
+    return
   fi
 
   if [[ -L "$dest" || -e "$dest" ]]; then
@@ -42,6 +40,17 @@ for file in $DOTFILES; do
 
   echo "➡️  $src → $dest"
   ln -s "$src" "$dest"
+}
+
+for file in $DOTFILES; do
+  link "$DOTFILES_DIR/dot.$file" "$HOME/.$file"
+done
+
+# 他のスキルに触らないよう、スキルのフォルダ単位でリンクする
+mkdir -p "$HOME/.claude/skills"
+link "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+for skill in "$DOTFILES_DIR"/claude/skills/*(N/); do
+  link "$skill" "$HOME/.claude/skills/${skill:t}"
 done
 
 # 端末固有の設定の置き場所。リポジトリには入れない
