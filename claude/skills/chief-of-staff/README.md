@@ -21,7 +21,7 @@ Claude Code を Chief of Staff として動作させ、herdr 上のワーカー�
 3. Claude 連携をインストールする: `herdr integration install claude`
 4. `herdr integration status` で `claude: current` と表示されることを確認する
 5. [dotfiles](https://github.com/mtsd/dotfiles) を導入する。
-   このフォルダーが `~/.claude/skills/chief-of-staff` に、worktree の決まりなどを記載した `claude/CLAUDE.md` が `~/.claude/CLAUDE.md` にリンクされる
+   このフォルダーが `~/.claude/skills/chief-of-staff` にリンクされ、worktree の決まりなどを記載した `claude/CLAUDE.md` が `~/.claude/CLAUDE.md` から読み込まれる
 
 ## 使い方
 
