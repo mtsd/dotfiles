@@ -128,9 +128,31 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 | `~/.zshrc` | 通常の zsh 設定 |
 | `~/.zsh/*.zsh` | 通常の zsh 設定をファイルに分ける場合の置き場所。`~/.zshrc` の固有設定より前に、まとめて読み込まれる |
 | `~/.zshenv` | 補完の初期化より前に必要な設定（`fpath` など）、スクリプトでも使用する環境変数 |
-| `~/.gitconfig` | 名前とメールアドレスを除く git 設定（認証など） |
+| `~/.gitconfig` | 名前とメールアドレスを除く git 設定（認証、`git lfs install` による git-lfs の設定など） |
 | `~/.gitconfig.local` | git の名前とメールアドレス。ディレクトリ別の個人用の設定が、これより優先される |
 | `~/.emacs.d/custom.el` | その Mac だけで使用する emacs の設定。emacs の画面で変更した設定も、ここに保存される |
 | `~/.claude/CLAUDE.md` | その Mac だけで使用する Claude Code への指示 |
 
 先頭に共通の設定を読み込む記述があるファイルでは、その記述を残し、下に記載する。
+
+## setup.sh の対象外の設定
+
+`dot.launchd/` は、Xcode の古いアーカイブを定期的に削除する launchd の設定である。
+`~/Library/Developer/Xcode/Archives` にある、最終更新から30日を過ぎたアーカイブを、確認なしで完全に削除する。
+削除は、毎月1日の3時に加え、登録した時点とログイン時にも実行される。
+
+必要な Mac だけで、残すアーカイブがないことを確かめてから、手動で配置して登録する。
+
+```sh
+name=com.github.mtsd.xcode-archives-cleaner
+mkdir -p ~/.launchd ~/Library/LaunchAgents
+cp ~/.local/share/dotfiles/dot.launchd/$name.sh ~/.launchd/
+cp ~/.local/share/dotfiles/dot.launchd/$name.plist ~/Library/LaunchAgents/
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/$name.plist
+```
+
+登録を解除する場合は、次のコマンドを実行し、配置した2つのファイルを削除する。
+
+```sh
+launchctl bootout gui/$(id -u)/com.github.mtsd.xcode-archives-cleaner
+```
