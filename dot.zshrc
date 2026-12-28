@@ -2,6 +2,7 @@
 alias ls='ls -G'
 alias ll='ls -lavG'
 alias less=lv
+alias tmuxx='tmux new-session -A'
 
 
 # gitコマンド保管

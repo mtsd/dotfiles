@@ -32,9 +32,6 @@ Homebrew がない場合はインストールし、リポジトリを `~/.local/
 以前のクローンへのリンクは、共通の設定を読み込む普通のファイルに置き換わる。
 以前のクローンにある未コミットの変更は反映されなくなるため、実行する前に確認する。
 
-`~/.zshenv.local` は読み込まれなくなる。
-内容がある場合は、実行した後に `~/.zshenv` の末尾へ移し、`~/.zshenv.local` を削除する。
-
 既存の内容が効かなくなる置き換えがある場合は、一覧を表示し、続けるかどうかを確認する。
 対話できない環境では、既存の設定を変更せずに停止する。
 
@@ -88,15 +85,20 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 
 - 既存の内容が効かなくなる置き換えがある場合は、一覧を表示して続けるかどうかを確認する。
   対象は、リンクを作成する場所にあるファイルやフォルダと、共通の設定を読み込むファイルのうち、このリポジトリ以外へのリンクである。
+  リンクを作成する場所にあるファイルの内容がリポジトリと完全に同じ場合は、確認の対象に含めない。
   既定は中止であり、中止した場合は既存の設定を変更しない。
 - `install_packages.sh` を呼び出し、Homebrew の git、lv、curl のうち、未導入のものをインストールする。
   失敗した場合は、設定を変更せずに終了する。
 - `~/.zshenv`、`~/.zshrc`、`~/.gitconfig`、`~/.claude/CLAUDE.md` の先頭に、共通の設定を読み込む記述を加える。
   ファイルがない場合は作成する。
-  別の場所のクローンを読み込む記述がある場合は、書き換える。
 - その他の `dot.*` のうち対象のファイルを、`~/.inputrc` のような名前でホームにリンクする（一覧は `setup.sh` の `DOTFILES`）。
 - Claude Code のスキル（`claude/skills/` 配下の各フォルダ）を、`~/.claude/skills/` にリンクする。
   リポジトリにない他のスキルは変更しない。
+- zsh の補完関数（`zsh/functions/` 配下の各ファイル）を、`~/.zsh/functions/` にリンクする。
+  フォルダがない場合は作成し、リポジトリにない他のファイルは変更しない。
+- Ghostty の設定（`config.ghostty`）を `~/.config/ghostty/config.ghostty` に、herdr の設定（`herdr/config.toml`）を `~/.config/herdr/config.toml` にリンクする。
+  フォルダがない場合は作成し、フォルダ内の他のファイルは変更しない。
+  herdr の画面で変更した設定は、リポジトリの差分になる。
 - 変更または置き換えの前に、元のファイル、フォルダ、リンクを `~/dotfiles_backup_日時/` に残す。
 - `~/.gitconfig.local`、`~/.zsh/` がない場合は作成する。
   すでにある場合は変更しない。
@@ -129,14 +131,5 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 先頭に共通の設定を読み込む記述があるファイルでは、その記述を残し、下に記載する。
 
 ## setup.sh の対象外の設定
-
-使用する場合は、手動でリンクまたはコピーする。
-
-| ファイル | 配置先 |
-|---|---|
-| `config.ghostty` | `~/.config/ghostty/config.ghostty` |
-| `herdr/config.toml` | `~/.config/herdr/config.toml` |
-| `dot.tmux.conf` | `~/.tmux.conf` |
-| `zsh/functions/_npm` | `~/.zsh/functions/_npm` |
 
 `dot.emacs`、`dot.gemrc`、`dot.irbrc` は、内容が古く現在の環境では正しく動作しないため、修正するまで対象外とする。

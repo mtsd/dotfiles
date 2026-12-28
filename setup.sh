@@ -18,6 +18,7 @@ DOTFILES=(
   "lv"
   "screenrc"
   "sqliterc"
+  "tmux.conf"
 )
 
 # リンク先 → リンク元
@@ -29,6 +30,12 @@ done
 for skill in "$DOTFILES_DIR"/claude/skills/*(N/); do
   LINKS[$HOME/.claude/skills/${skill:t}]="$skill"
 done
+for file in "$DOTFILES_DIR"/zsh/functions/*(N.); do
+  LINKS[$HOME/.zsh/functions/${file:t}]="$file"
+done
+# herdr のフォルダにはログなども保存されるため、ファイル単位でリンクする
+LINKS[$HOME/.config/ghostty/config.ghostty]="$DOTFILES_DIR/config.ghostty"
+LINKS[$HOME/.config/herdr/config.toml]="$DOTFILES_DIR/herdr/config.toml"
 
 # ツールが書き込むファイルは、リンクせずに共通の設定を読み込む。読み込み元 → 共通の設定
 typeset -A INCLUDES=(
@@ -52,7 +59,8 @@ confirm_replacement() {
 
   for dest in ${(ok)LINKS}; do
     if [[ -e "$dest" && ! -L "$dest" && ! "$dest" -ef "${LINKS[$dest]}" ]]; then
-      existing+=("$dest")
+      # 内容が同じファイルは、失われる設定がないため確認しない
+      [[ -f "$dest" ]] && cmp -s "$dest" "${LINKS[$dest]}" || existing+=("$dest")
     fi
   done
   for dest in ${(ok)INCLUDES}; do
@@ -101,32 +109,18 @@ link() {
   fi
 
   echo "➡️  $src → $dest"
+  mkdir -p "${dest:h}"
   ln -s "$src" "$dest"
 }
 
 include() {
-  local src="$1" dest="$2" name="${1#$DOTFILES_DIR/}"
-  local line header prefix pattern found original
+  local src="$1" dest="$2" short="${1/#$HOME\//~/}" text
 
-  case "$name" in
-    dot.gitconfig)
-      line=$'\t'"path = ${src/#$HOME\//~/}"
-      header=$'[include]\n'"$line"
-      prefix='[[:space:]]*path[[:space:]]*='
-      ;;
-    claude/CLAUDE.md)
-      line="@${${src/#$HOME\//~/}// /\\ }"
-      header="$line"
-      prefix='@'
-      ;;
-    *)
-      line="source \"${src/#$HOME\//\$HOME/}\""
-      header="$line"
-      prefix='[[:space:]]*(source|\.)[[:space:]]'
-      ;;
+  case "$dest" in
+    */.gitconfig) text=$'[include]\n\tpath = '"$short" ;;
+    */CLAUDE.md) text="@${short// /\\ }" ;;
+    *) text="source \"${src/#$HOME\//\$HOME/}\"" ;;
   esac
-  # 別の場所のクローンを読み込む行も含む
-  pattern="^${prefix}.*/[^/]*dotfiles[^/]*/${name//./\\.}\"?[[:space:]]*\$"
 
   if [[ -L "$dest" || ( -e "$dest" && ! -f "$dest" ) ]]; then
     move_to_backup "$dest"
@@ -134,7 +128,8 @@ include() {
 
   if [[ ! -e "$dest" ]]; then
     echo "🆕 $dest を作成します。"
-    (umask 077 && printf '%s\n' "$header" > "$dest")
+    mkdir -p "${dest:h}"
+    (umask 077 && printf '%s\n' "$text" > "$dest")
     return
   fi
 
@@ -143,38 +138,22 @@ include() {
     return
   fi
 
-  found="$(LC_ALL=C grep -E -- "$pattern" "$dest" || true)"
-  if grep -qxF -- "$line" "$dest" && [[ -z "$found" || "$found" == "$line" ]]; then
+  # [include] は他の設定にもあるため、最後の行だけで判断する
+  if grep -qxF -- "${text##*$'\n'}" "$dest"; then
     return
   fi
 
   echo "✏️  $dest に、共通の設定を読み込む記述を加えます。元の内容は $BACKUP_DIR にコピーします。"
   mkdir -p "$BACKUP_DIR"
-  original="$BACKUP_DIR/${dest:t}"
-  cp -p "$dest" "$original"
-  if [[ -n "$found" ]]; then
-    LC_ALL=C PATTERN="$pattern" LINE="$line" awk '
-      $0 ~ ENVIRON["PATTERN"] { if (!done++) print ENVIRON["LINE"]; next }
-      { print }
-    ' "$original" > "$dest"
-  else
-    { printf '%s\n\n' "$header"; cat "$original"; } > "$dest"
-  fi
+  cp -p "$dest" "$BACKUP_DIR/"
+  { printf '%s\n\n' "$text"; cat "$BACKUP_DIR/${dest:t}"; } > "$dest"
 }
 
 confirm_replacement
 
 "$DOTFILES_DIR/install_packages.sh"
 
-mkdir -p "$HOME/.claude/skills"
-for dest in ${(ok)LINKS}; do
-  link "${LINKS[$dest]}" "$dest"
-done
-for dest in ${(ok)INCLUDES}; do
-  include "${INCLUDES[$dest]}" "$dest"
-done
-
-# 端末固有の設定の置き場所。リポジトリには入れない
+# 端末固有の設定の置き場所。リポジトリには入れず、本人だけが読めるようにする
 if [[ ! -e "$HOME/.gitconfig.local" && ! -L "$HOME/.gitconfig.local" ]]; then
   echo "🆕 $HOME/.gitconfig.local を作成します。"
   (umask 077 && : > "$HOME/.gitconfig.local")
@@ -185,11 +164,15 @@ if [[ ! -e "$HOME/.zsh" && ! -L "$HOME/.zsh" ]]; then
   (umask 077 && mkdir "$HOME/.zsh")
 fi
 
+for dest in ${(ok)LINKS}; do
+  link "${LINKS[$dest]}" "$dest"
+done
+for dest in ${(ok)INCLUDES}; do
+  include "${INCLUDES[$dest]}" "$dest"
+done
+
 echo "✅ 設定が完了しました！"
 
-if [[ -s "$HOME/.zshenv.local" ]]; then
-  echo "⚠️  ~/.zshenv.local は読み込まれなくなりました。内容を ~/.zshenv の末尾へ移し、~/.zshenv.local を削除してください。"
-fi
 if git config --file "$HOME/.gitconfig" --get-regexp '^user\.(name|email)$' > /dev/null; then
   echo "⚠️  ~/.gitconfig の user.name と user.email は、個人用の設定より優先されます。~/.gitconfig.local へ移してください。"
 fi
