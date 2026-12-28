@@ -9,9 +9,6 @@ Claude Code を Chief of Staff として動かし、herdr 上のワーカーエ�
 |---|---|
 | [herdr](https://herdr.dev) | ワーカーの起動・監視 |
 | Claude Code | Chief of Staff とワーカーの本体 |
-| herdr の Claude 連携 | セッションの情報を herdr に伝える |
-| python3 | Claude 連携が内部で使う。ないとエラーも出ずに連携が動かない |
-| git | worktree で作業場所を分けるときに使う |
 
 ターミナルは何でもよい。herdr 0.8.0、Claude Code 2.1.358 の環境で作成した。
 
