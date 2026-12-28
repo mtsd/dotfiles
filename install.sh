@@ -48,6 +48,7 @@ done
 
 # 他のスキルに触らないよう、スキルのフォルダ単位でリンクする
 mkdir -p "$HOME/.claude/skills"
+link "$DOTFILES_DIR/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
 link "$DOTFILES_DIR/claude/skills/chief-of-staff" "$HOME/.claude/skills/chief-of-staff"
 
 # 端末固有の設定の置き場所。リポジトリには入れない
