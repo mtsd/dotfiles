@@ -2,11 +2,6 @@
 alias ls='ls -G'
 alias ll='ls -lavG'
 alias less=lv
-alias safari="open -a Safari"
-alias prev="open -a Preview"
-# alias firefox="open -a Firefox"
-# alias exl="open -a 'Microsoft Excel'"
-# alias emacs="/Applications/Emacs.app/Contents/MacOS/Emacs -nw"
 
 
 # gitコマンド保管
@@ -79,21 +74,6 @@ setopt hist_ignore_dups
 setopt hist_ignore_all_dups
 
 ######################################
-# git
-######################################
-function gitmain() {
-  git config --global user.name "matsuda"
-  git config --global user.email "kosukematsuda@gmail.com"
-  source ~/.zshrc
-}
-
-function gitsub() {
-  git config --global user.name "mtsd"
-  git config --global user.email "mtsd@live.com"
-  source ~/.zshrc
-}
-
-######################################
 # rbenv
 ######################################
 if which rbenv > /dev/null; then eval "$(rbenv init - zsh)"; fi
@@ -101,7 +81,13 @@ if which rbenv > /dev/null; then eval "$(rbenv init - zsh)"; fi
 ######################################
 # pyenv
 ######################################
-if which pyenv > /dev/null; then eval "$(pyenv init --path)"; fi
+if [ -d "$HOME/.pyenv/bin" ]; then
+    export PATH="$HOME/.pyenv/bin:$PATH"
+fi
+if command -v pyenv > /dev/null; then
+    export PYENV_ROOT="$HOME/.pyenv"
+    eval "$(pyenv init - zsh)"
+fi
 
 ######################################
 # nodenv
@@ -135,6 +121,14 @@ fi
 ######################################
 # curl
 ######################################
-if [ -f /opt/homebrew/opt/curl/bin ]; then
+if [ -d /opt/homebrew/opt/curl/bin ]; then
    export PATH="/opt/homebrew/opt/curl/bin:$PATH"
 fi
+
+export PATH="$PATH:$HOME/.local/bin"
+
+# 端末固有の設定。リポジトリには入れない
+for file in "$HOME"/.zsh/*.zsh(N); do
+    source "$file"
+done
+unset file
