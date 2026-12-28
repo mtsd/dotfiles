@@ -18,7 +18,7 @@ DOTFILES=(
   "gitconfig-main"
   "gitignore"
   "inputrc"
-  "lvrc"
+  "lv"
   "screenrc"
   "sqliterc"
   "zshenv"
