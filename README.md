@@ -99,8 +99,12 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 - Ghostty の設定（`config.ghostty`）を `~/.config/ghostty/config.ghostty` に、herdr の設定（`herdr/config.toml`）を `~/.config/herdr/config.toml` にリンクする。
   フォルダがない場合は作成し、フォルダ内の他のファイルは変更しない。
   herdr の画面で変更した設定は、リポジトリの差分になる。
+- emacs の設定（`dot.emacs.d/init.el`）を `~/.emacs.d/init.el` にリンクする。
+  フォルダ内の他のファイルは変更しない。
+  `~/.emacs` がある場合、emacs はそちらを優先し、`init.el` を読み込まないため、その旨を表示する。
+  `~/.emacs` は変更しない。
 - 変更または置き換えの前に、元のファイル、フォルダ、リンクを `~/dotfiles_backup_日時/` に残す。
-- `~/.gitconfig.local`、`~/.zsh/` がない場合は作成する。
+- `~/.gitconfig.local`、`~/.zsh/`、`~/.emacs.d/` がない場合は、本人だけが読める権限で作成する。
   すでにある場合は変更しない。
 
 繰り返し実行しても、処理済みのものは変わらない。`install_packages.sh` は単独でも実行できる。
@@ -126,10 +130,7 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 | `~/.zshenv` | 補完の初期化より前に必要な設定（`fpath` など）、スクリプトでも使用する環境変数 |
 | `~/.gitconfig` | 名前とメールアドレスを除く git 設定（認証など） |
 | `~/.gitconfig.local` | git の名前とメールアドレス。ディレクトリ別の個人用の設定が、これより優先される |
+| `~/.emacs.d/custom.el` | その Mac だけで使用する emacs の設定。emacs の画面で変更した設定も、ここに保存される |
 | `~/.claude/CLAUDE.md` | その Mac だけで使用する Claude Code への指示 |
 
 先頭に共通の設定を読み込む記述があるファイルでは、その記述を残し、下に記載する。
-
-## setup.sh の対象外の設定
-
-`dot.emacs`、`dot.gemrc`、`dot.irbrc` は、内容が古く現在の環境では正しく動作しないため、修正するまで対象外とする。
