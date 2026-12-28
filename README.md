@@ -38,23 +38,14 @@
 その場合も、`~/Dev/github/` の配下では個人用の設定（`~/.gitconfig-main`）が優先される。
 個人のリポジトリは `~/Dev/github/` に配置する。
 
-## git のエディタ
-
-git のエディタは emacs である。emacs がない Mac では、`~/.gitconfig.local` で変更する。
-
-```ini
-[core]
-	editor = vim
-```
-
 ## install.sh の処理内容
 
 - 最初に `install_packages.sh` を呼び出し、Homebrew の git、lv、curl のうち、未導入のものをインストールする。
   失敗した場合は、リンクなどを作成せずに終了する。
 - `dot.*` のうち対象のファイルを、`~/.zshrc` のような名前でホームにリンクする（一覧は `install.sh` の `DOTFILES`）。
 - Claude Code の全プロジェクト共通の指示 `claude/CLAUDE.md` を、`~/.claude/CLAUDE.md` にリンクする。
-- Claude Code のスキル `claude/skills/chief-of-staff/` を、`~/.claude/skills/chief-of-staff` にリンクする。
-  他のスキルは変更しない。
+- Claude Code のスキル（`claude/skills/` 配下の各フォルダ）を、`~/.claude/skills/` にリンクする。
+  リポジトリにない他のスキルは変更しない。
 - 同じ名前のファイルやフォルダ、別の場所へのリンクがある場合は、`~/dotfiles_backup_日時/` に退避する。
 - `~/.zshenv.local`、`~/.gitconfig.local`、`~/.zsh/` がない場合は作成する。
   すでにある場合は変更しない。
