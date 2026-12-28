@@ -15,7 +15,7 @@
 3. セットアップを実行する。
 
    ```sh
-   ~/Dev/github/dotfiles/install.sh
+   ~/Dev/github/dotfiles/setup.sh
    ```
 
 4. 必要な[固有設定](#端末固有の設定)を記載し、ターミナルを開き直す。
@@ -38,11 +38,11 @@
 その場合も、`~/Dev/github/` の配下では個人用の設定（`~/.gitconfig-main`）が優先される。
 個人のリポジトリは `~/Dev/github/` に配置する。
 
-## install.sh の処理内容
+## setup.sh の処理内容
 
 - 最初に `install_packages.sh` を呼び出し、Homebrew の git、lv、curl のうち、未導入のものをインストールする。
   失敗した場合は、リンクなどを作成せずに終了する。
-- `dot.*` のうち対象のファイルを、`~/.zshrc` のような名前でホームにリンクする（一覧は `install.sh` の `DOTFILES`）。
+- `dot.*` のうち対象のファイルを、`~/.zshrc` のような名前でホームにリンクする（一覧は `setup.sh` の `DOTFILES`）。
 - Claude Code の全プロジェクト共通の指示 `claude/CLAUDE.md` を、`~/.claude/CLAUDE.md` にリンクする。
 - Claude Code のスキル（`claude/skills/` 配下の各フォルダ）を、`~/.claude/skills/` にリンクする。
   リポジトリにない他のスキルは変更しない。
@@ -72,7 +72,7 @@
 | `~/.zshenv.local` | 補完の初期化より前に必要な設定（`fpath` など）、スクリプトでも使用する環境変数 | `~/.zshenv` の最後 |
 | `~/.gitconfig.local` | メールアドレス、認証などの git 設定 | ディレクトリ別の設定の直前 |
 
-## install.sh の対象外の設定
+## setup.sh の対象外の設定
 
 使用する場合は、手動でリンクまたはコピーする。
 
