@@ -78,7 +78,7 @@ main() {
     git clone --quiet --branch master https://github.com/mtsd/dotfiles.git "$dir" || stop "クローンできませんでした。"
   fi
 
-  "$dir/setup.sh"
+  "$dir/scripts/setup.sh"
 }
 
 main "$@"
