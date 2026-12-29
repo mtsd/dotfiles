@@ -99,6 +99,8 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
 - Ghostty の設定（`config.ghostty`）を `~/.config/ghostty/config.ghostty` に、herdr の設定（`herdr/config.toml`）を `~/.config/herdr/config.toml` にリンクする。
   フォルダがない場合は作成し、フォルダ内の他のファイルは変更しない。
   herdr の画面で変更した設定は、リポジトリの差分になる。
+- borders の設定（`borders/bordersrc`）を `~/.config/borders/bordersrc` にリンクする。
+  フォルダがない場合は作成し、フォルダ内の他のファイルは変更しない。
 - emacs の設定（`dot.emacs.d/init.el`）を `~/.emacs.d/init.el` にリンクする。
   フォルダ内の他のファイルは変更しない。
   `~/.emacs` がある場合、emacs はそちらを優先し、`init.el` を読み込まないため、その旨を表示する。
