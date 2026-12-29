@@ -40,7 +40,7 @@
 | [`claude/`](claude) | Claude Code の共通の指示とスキル |
 | [`launchd/`](launchd) | 必要な Mac だけで、手動で登録する定期処理 |
 
-## 文書
+## ドキュメント
 
 - [運用](docs/operations.md): 設定の編集と反映、設定やツールの追加、リポジトリに含めるもの
 - [端末固有の設定](docs/local-settings.md): 記載する場所、git の名前とメールアドレス
