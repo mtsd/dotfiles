@@ -105,11 +105,14 @@ git -C ~/.local/share/dotfiles remote set-url origin git@github.com:mtsd/dotfile
   フォルダ内の他のファイルは変更しない。
   `~/.emacs` がある場合、emacs はそちらを優先し、`init.el` を読み込まないため、その旨を表示する。
   `~/.emacs` は変更しない。
+- 設定のリンクなどを終えた後に `install_apps.sh` を呼び出し、Ghostty、herdr、borders のうち、未導入のものを Homebrew でインストールする。
+  borders は、新しくインストールしたときだけ `brew services` で自動起動を登録する。
+  失敗した場合は警告を表示し、残りの処理を続ける。
 - 変更または置き換えの前に、元のファイル、フォルダ、リンクを `~/dotfiles_backup_日時/` に残す。
 - `~/.gitconfig.local`、`~/.zsh/`、`~/.emacs.d/` がない場合は、本人だけが読める権限で作成する。
   すでにある場合は変更しない。
 
-繰り返し実行しても、処理済みのものは変わらない。`install_packages.sh` は単独でも実行できる。
+繰り返し実行しても、処理済みのものは変わらない。`install_packages.sh` と `install_apps.sh` は単独でも実行できる。
 
 ## リポジトリに含めるもの、含めないもの
 

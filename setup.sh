@@ -175,6 +175,9 @@ for dest in ${(ok)INCLUDES}; do
   include "${INCLUDES[$dest]}" "$dest"
 done
 
+# borders は導入するとすぐに起動するため、設定をリンクした後に実行する
+"$DOTFILES_DIR/install_apps.sh"
+
 echo "✅ 設定が完了しました！"
 
 if git config --file "$HOME/.gitconfig" --get-regexp '^user\.(name|email)$' > /dev/null; then
