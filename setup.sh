@@ -37,6 +37,7 @@ done
 LINKS[$HOME/.emacs.d/init.el]="$DOTFILES_DIR/dot.emacs.d/init.el"
 LINKS[$HOME/.config/ghostty/config.ghostty]="$DOTFILES_DIR/config.ghostty"
 LINKS[$HOME/.config/herdr/config.toml]="$DOTFILES_DIR/herdr/config.toml"
+LINKS[$HOME/.config/borders/bordersrc]="$DOTFILES_DIR/borders/bordersrc"
 
 # ツールが書き込むファイルは、リンクせずに共通の設定を読み込む。読み込み元 → 共通の設定
 typeset -A INCLUDES=(
