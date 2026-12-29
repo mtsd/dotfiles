@@ -18,34 +18,25 @@ warn() {
   echo "⚠️  $1" >&2
 }
 
+installed() {
+  brew list "$1" --versions "$2" > /dev/null 2>&1
+}
+
 install() {
-  local name="$1"
-  shift
-  echo "🍺 $name をインストールします。"
-  brew install "$@" && return
-  warn "$name をインストールできませんでした。原因を解消してから、$SCRIPT を再実行してください。"
+  echo "🍺 ${2:t} をインストールします。"
+  brew install "$1" "$2" && return
+  warn "${2:t} をインストールできませんでした。原因を解消してから、$SCRIPT を再実行してください。"
   return 1
 }
 
-# Homebrew 以外で入れたものも、導入済みとみなす
-if [[ ! -e /Applications/Ghostty.app && ! -e "$HOME/Applications/Ghostty.app" ]] &&
-  ! brew list --cask --versions ghostty > /dev/null 2>&1; then
-  install Ghostty --cask ghostty
-fi
-
-# ~/.local/bin は、PATH にない場合もあるため直接確かめる
-if ! command -v herdr > /dev/null && [[ ! -x "$HOME/.local/bin/herdr" ]] &&
-  ! brew list --formula --versions herdr > /dev/null 2>&1; then
-  install herdr --formula herdr
-fi
+installed --cask ghostty || install --cask ghostty
+installed --formula herdr || install --formula herdr
 
 # 外部の tap は、tap を含む名前で指定すると、この formula だけが信頼される
 borders=felixkratz/formulae/borders
-if ! command -v borders > /dev/null && ! brew list --formula --versions borders > /dev/null 2>&1; then
-  if install borders --formula "$borders"; then
-    brew services start "$borders" ||
-      warn "borders の自動起動を登録できませんでした。後で次のコマンドを実行してください: brew services start $borders"
-  fi
+if ! installed --formula borders && install --formula "$borders"; then
+  brew services start "$borders" ||
+    warn "borders の自動起動を登録できませんでした。後で次のコマンドを実行してください: brew services start $borders"
 fi
 
 exit 0
